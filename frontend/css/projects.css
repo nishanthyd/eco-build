@@ -1,0 +1,60 @@
+.projects-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-block-end: 1.25rem;
+}
+
+.projects-search {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1 1 280px;
+  max-inline-size: 420px;
+}
+
+.projects-search input {
+  inline-size: 100%;
+  font-family: inherit;
+  font-size: 0.88rem;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--bg-surface);
+}
+
+.material-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+dialog.app-dialog.is-wide {
+  max-inline-size: min(680px, 94vw);
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.6rem;
+  margin-block-end: 1rem;
+}
+
+.detail-box {
+  background: var(--bg-ivory);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem;
+}
+
+.detail-box-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.detail-box-val {
+  font-size: 0.98rem;
+  font-weight: 700;
+}

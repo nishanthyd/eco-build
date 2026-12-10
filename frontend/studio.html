@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design Studio | ECOBUILD AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css?v=20261206m">
+  <link rel="stylesheet" href="/css/studio.css?v=20261206m">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- PERSISTENT BOTANICAL SIDEBAR (5 CLEAN LINKS + API KEYS + PDF GUIDE) -->
+    <aside class="botanical-sidebar" aria-label="Workspace navigation">
+      <a href="/index.html" class="sidebar-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">ECOBUILD AI</span>
+        </span>
+      </a>
+
+      <nav class="sidebar-nav" aria-label="Studio workspace views">
+        <a href="/index.html" class="sidebar-nav-btn">Home</a>
+        <button type="button" class="sidebar-nav-btn is-active" data-nav-view="studio">Design Studio</button>
+        <button type="button" class="sidebar-nav-btn" data-nav-view="sustainability">Sustainability</button>
+        <button type="button" class="sidebar-nav-btn" data-nav-view="cost">Cost &amp; BOQ</button>
+        <a href="/projects.html" class="sidebar-nav-btn">Saved Projects</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" id="sidebar-api-keys-btn" class="btn btn-dark-ghost btn-sm" style="inline-size:100%;">
+          API Keys
+        </button>
+        <button type="button" id="sidebar-export-pdf-btn" class="btn btn-sage btn-sm" style="inline-size:100%;">
+          Download PDF Guide
+        </button>
+        <div id="ai-status-pill" style="display:flex; align-items:center; justify-content:center; gap:0.35rem; font-size:0.71rem; color:var(--text-on-dark-muted);">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="status-text">Checking AI…</span>
+        </div>
+        <div class="sidebar-motto">Building a Sustainable Tomorrow</div>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE AREA -->
+    <main class="workspace-area">
+      <header class="workspace-topbar">
+        <div style="display:flex; align-items:center; gap:0.8rem;">
+          <button type="button" id="btn-toggle-sidebar" class="hamburger-btn" aria-label="Toggle navigation sidebar" aria-expanded="true" title="Toggle sidebar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <div class="workspace-heading-group">
+            <h1 id="workspace-view-title">Design Studio</h1>
+            <p id="workspace-view-subtitle">Visualise and customise your sustainable building</p>
+          </div>
+        </div>
+
+        <div id="studio-space-toggle" class="segmented-control studio-space-toggle" role="group" aria-label="Exterior vs Interior workspace mode">
+          <button type="button" class="seg-btn is-active" data-space="exterior">Exterior</button>
+          <button type="button" class="seg-btn" data-space="interior">Interior</button>
+        </div>
+
+        <div class="workspace-topbar-actions">
+          <a href="/projects.html" class="btn btn-secondary btn-sm">Saved Projects</a>
+          <button type="button" id="btn-save-project" class="btn btn-secondary btn-sm">Save</button>
+          <button type="button" id="btn-export-pdf-top" class="btn btn-sage btn-sm">Export PDF</button>
+          <span class="avatar-chip" style="background:var(--forest-900); color:var(--sage-lime);" aria-label="User profile">NY</span>
+        </div>
+      </header>
+
+      <!-- VIEW 1: CLEAN 2-ZONE DESIGN STUDIO -->
+      <section id="view-studio" class="studio-grid" aria-label="Design Studio">
+        <!-- ZONE 1: LARGE ROUNDED 3D VIEWPORT CARD (~72%) -->
+        <section class="viewport-card" aria-label="Live 3D building viewport">
+          <div class="viewport-top">
+            <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+              <span class="step-pill">2 · Explore &amp; Customize</span>
+              <span class="viewport-top-title" id="viewport-model-label">Interactive 3D Model</span>
+            </div>
+
+            <div id="exterior-viewport-controls" class="viewport-mode-controls">
+              <label class="sun-path-inline" title="Interactive Solar Sun-Path & Shadow Simulator (7 AM – 6 PM)">
+                <span aria-hidden="true">☀</span>
+                <span id="sun-path-time-label" class="tabular">10:30 AM</span>
+                <input type="range" id="sun-path-slider" min="7" max="18" step="0.25" value="10.5" aria-label="Sun time of day from 7 AM to 6 PM">
+              </label>
+
+              <div id="ecobuild-compare-toggle" class="segmented-control compare-toggle" role="group" aria-label="EcoBuild vs Traditional comparison">
+                <button type="button" class="seg-btn is-active" data-compare="ecobuild">EcoBuild</button>
+                <button type="button" class="seg-btn" data-compare="traditional">Traditional</button>
+              </div>
+
+              <div id="view-mode-group" class="segmented-control" role="group" aria-label="2D, 3D or Presentation Board toggle">
+                <button type="button" class="seg-btn" data-mode="floorplan">2D</button>
+                <button type="button" class="seg-btn is-active" data-mode="exterior">3D</button>
+                <button type="button" class="seg-btn" data-mode="board">Board</button>
+              </div>
+            </div>
+
+            <div id="interior-viewport-controls" class="viewport-mode-controls" hidden>
+              <div id="interior-floor-switcher" class="segmented-control" role="group" aria-label="Floor switcher"></div>
+
+              <div id="interior-cam-toggle" class="segmented-control" role="group" aria-label="Cutaway vs Eye-Level camera">
+                <button type="button" class="seg-btn is-active" data-icam="cutaway">Cutaway View</button>
+                <button type="button" class="seg-btn" data-icam="eye">Eye-Level Walk</button>
+              </div>
+
+              <button type="button" id="btn-toggle-furniture" class="interior-furn-btn is-active" title="Toggle interior furniture" aria-label="Toggle interior furniture">Furniture: On</button>
+              <button type="button" id="btn-toggle-breeze" class="interior-furn-btn" title="Toggle cross-ventilation airflow" aria-label="Toggle cross-ventilation breeze">Breeze: Off</button>
+              <button type="button" id="btn-toggle-water-smart" class="interior-furn-btn is-active" title="Toggle 3/6 L dual-flush and aerators" aria-label="Toggle Water-Smart fixtures">Water-Smart: On</button>
+            </div>
+          </div>
+
+          <div id="viewport-stage-3d" class="viewport-stage">
+            <!-- Vertical Floating Camera Icon Rail -->
+            <div id="floating-cam-rail" class="floating-cam-rail" role="toolbar" aria-label="Camera presets and lighting">
+              <button type="button" class="rail-btn" data-cam-preset="exterior" title="Exterior View (1)" aria-label="Exterior View">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V21H3Z"/></svg>
+              </button>
+              <button type="button" class="rail-btn" data-cam-preset="courtyard" title="Courtyard View (2)" aria-label="Courtyard View">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+              <button type="button" class="rail-btn" data-cam-preset="interior" title="Interior Cutaway (X)" aria-label="Interior Cutaway">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M2 11h20v6H2Z"/></svg>
+              </button>
+              <button type="button" class="rail-btn" data-cam-preset="floorplan" title="Top Floor Plan (6)" aria-label="Top Plan">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18M12 3v18"/></svg>
+              </button>
+              <div class="rail-divider"></div>
+              <button type="button" id="btn-toggle-roof" class="rail-btn" title="Toggle Roof (R)" aria-label="Toggle Roof">R</button>
+              <button type="button" id="btn-toggle-night" class="rail-btn" title="Day / Night Lighting (L)" aria-label="Toggle Day Night">L</button>
+            </div>
+
+            <div id="viewer-container"></div>
+            <div id="floor-hover-pill" class="floor-hover-pill" hidden aria-hidden="true">Click to Enter Ground Floor</div>
+            <aside id="floorplan-hud" class="floorplan-hud" hidden aria-label="Floor plan dimensions overlay"></aside>
+            <div id="xray-tooltip-card" class="xray-tooltip" hidden role="dialog" aria-label="3D Material X-Ray"></div>
+          </div>
+
+          <div id="presentation-board-view" class="board-stage-wrap" hidden>
+            <canvas id="presentation-board-canvas" aria-label="Architectural presentation board"></canvas>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap; justify-content:flex-end; inline-size:100%;">
+              <button type="button" id="btn-copy-board-prompt" class="btn btn-secondary btn-sm">Copy Dynamic AI Prompt</button>
+              <button type="button" id="btn-download-board-png" class="btn btn-primary btn-sm">Download Board PNG</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ZONE 2: RIGHT CONTROL CARD (EXTERIOR OR INTERIOR PANEL) -->
+        <aside class="studio-card" aria-label="Building Parameters and Interior Studio">
+          <div id="sidebar-exterior-panel" class="sidebar-mode-panel">
+            <div class="studio-card-head">
+              <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+                <span class="step-pill">1 · Shape Your Home</span>
+                <h2 style="margin:0;">Building Parameters</h2>
+              </div>
+              <button type="button" id="btn-optimise" class="btn btn-soft btn-sm">Optimise</button>
+            </div>
+
+            <div class="studio-card-body studio-card-scroll">
+            <!-- Describe Building (Prompt) + Compact + Upload Floorplan -->
+            <div class="field">
+              <div class="field-label-row">
+                <label for="brief-input">Describe Building</label>
+                <span id="voice-status-hint" class="voice-status-hint" hidden>Listening…</span>
+              </div>
+              <div class="brief-textarea-wrap">
+                <textarea id="brief-input" rows="5" style="min-block-size:120px;" placeholder="e.g. Generate the katcha house, or 2BHK Thotti Mane within ₹28L"></textarea>
+                <button type="button" id="btn-voice-mic" class="voice-mic-btn" title="Voice Input (en-IN / kn-IN / hi-IN)" aria-label="Speak building prompt">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="floorplan-inline-bar">
+              <input type="file" id="floorplan-file-input" accept="image/png,image/jpeg,image/webp" hidden>
+              <button type="button" id="btn-trigger-floorplan" class="upload-link-btn">+ Upload Floorplan</button>
+              <button type="button" id="btn-generate-design" class="btn btn-soft btn-sm">Generate</button>
+            </div>
+
+            <div id="floorplan-preview-wrap" class="dropzone-preview-wrap" hidden>
+              <img id="floorplan-preview-img" class="dropzone-preview" alt="Uploaded floorplan preview" hidden>
+              <div style="flex:1 1 auto; min-inline-size:0; display:flex; flex-direction:column; gap:0.25rem;">
+                <span id="dropzone-hint" style="font-size:0.74rem; color:var(--text-secondary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"></span>
+                <div style="display:flex; gap:0.35rem;">
+                  <button type="button" id="btn-extract-floorplan" class="btn btn-primary btn-sm" disabled>Extract 3D</button>
+                  <button type="button" id="btn-clear-floorplan" class="btn btn-secondary btn-sm" hidden>Clear</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Essential Geometry & Room Count Inputs -->
+            <div class="field-row-3">
+              <div class="field">
+                <label for="spec-floors">Floors</label>
+                <input type="number" id="spec-floors" min="1" max="3" step="1" value="2">
+              </div>
+              <div class="field">
+                <label for="spec-bedrooms">Bedrooms</label>
+                <input type="number" id="spec-bedrooms" min="1" max="6" step="1" value="3">
+              </div>
+              <div class="field">
+                <label for="spec-bathrooms">Bathrooms</label>
+                <input type="number" id="spec-bathrooms" min="1" max="6" step="1" value="2">
+              </div>
+            </div>
+
+            <div class="field-row-2">
+              <div class="field">
+                <label for="spec-length">Length (m)</label>
+                <input type="number" id="spec-length" min="6" max="30" step="0.5" value="9">
+              </div>
+              <div class="field">
+                <label for="spec-width">Width (m)</label>
+                <input type="number" id="spec-width" min="5" max="24" step="0.5" value="7">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="spec-typology">House Style / Typology</label>
+              <select id="spec-typology">
+                <option value="modern">Modern / Contemporary / Villa</option>
+                <option value="courtyard">Thotti Mane / Courtyard</option>
+                <option value="katcha">Katcha Mud &amp; Thatch</option>
+                <option value="aframe">A-Frame / Gable Cabin</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="spec-budget">Target Budget (INR)</label>
+              <input type="number" id="spec-budget" min="100000" max="500000000" step="50000" value="2500000">
+              <input type="range" id="spec-budget-slider" class="budget-range-slider" min="600000" max="6000000" step="50000" value="2500000" aria-label="Live Budget Auto-Optimizer Slider">
+              <div class="budget-slider-meta">
+                <span id="budget-human-label" style="font-size:0.72rem; color:var(--text-muted);" class="tabular">₹25,00,000 (25.0 lakh)</span>
+                <span id="budget-auto-badge" class="budget-auto-badge" hidden>Auto-Optimized</span>
+              </div>
+            </div>
+
+            <!-- Advanced Options Accordion (Collapsed by default) -->
+            <details class="disclosure">
+              <summary>Advanced Options</summary>
+              <div style="display:grid; gap:0.6rem; margin-block-start:0.65rem;">
+                <div class="field">
+                  <label for="project-name-input">Project Name</label>
+                  <input type="text" id="project-name-input" value="Bengaluru 30×40 Sustainable Villa" placeholder="Project name…">
+                </div>
+                <div class="field-row-2">
+                  <div class="field"><label for="spec-floor-height">Floor Height (m)</label><input type="number" id="spec-floor-height" min="2.7" max="4.2" step="0.1" value="3.0"></div>
+                  <div class="field">
+                    <label for="spec-style">Finish</label>
+                    <select id="spec-style">
+                      <option value="modern">Modern</option>
+                      <option value="traditional">Traditional</option>
+                      <option value="minimal">Minimal</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field-row-2">
+                  <div class="field">
+                    <label for="spec-building-type">Use</label>
+                    <select id="spec-building-type">
+                      <option value="residential">Residential</option>
+                      <option value="mixed_use">Mixed Use</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="spec-priority">Priority</label>
+                    <select id="spec-priority">
+                      <option value="balanced">Balanced</option>
+                      <option value="cost">Lowest Cost</option>
+                      <option value="carbon">Lowest Carbon</option>
+                      <option value="thermal">Lowest Thermal</option>
+                      <option value="waste">Lowest Waste</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field-row-2">
+                  <label class="lock-toggle"><input type="checkbox" id="lock-length"> Lock Length</label>
+                  <label class="lock-toggle"><input type="checkbox" id="lock-width"> Lock Width</label>
+                </div>
+                <div class="field-row-2" style="align-items:center;">
+                  <label class="checkbox-row"><span>Balconies</span><input type="checkbox" id="spec-balcony" checked></label>
+                  <div class="field"><label for="spec-balcony-count">Count</label><input type="number" id="spec-balcony-count" min="0" max="6" step="1" value="1"></div>
+                </div>
+                <label class="checkbox-row"><span>Central Courtyard</span><input type="checkbox" id="spec-courtyard"></label>
+                <label class="checkbox-row"><span>Rooftop Garden</span><input type="checkbox" id="spec-rooftop-garden" checked></label>
+                <label class="checkbox-row"><span>Front Garden</span><input type="checkbox" id="spec-front-garden" checked></label>
+                <label class="checkbox-row"><span>Rainwater Harvesting</span><input type="checkbox" id="spec-rwh" checked></label>
+                <label class="checkbox-row"><span>Rooftop Solar PV</span><input type="checkbox" id="spec-solar" checked></label>
+
+                <div class="field"><label for="mat-cement">Cement</label><select id="mat-cement"></select></div>
+                <div class="field"><label for="mat-blocks">Masonry</label><select id="mat-blocks"></select></div>
+                <div class="field"><label for="mat-steel">Steel</label><select id="mat-steel"></select></div>
+                <div class="field"><label for="mat-insulation">Insulation</label><select id="mat-insulation"></select></div>
+                <div class="field"><label for="mat-roofing">Roofing</label><select id="mat-roofing"></select></div>
+                <div class="field"><label for="mat-glass">Glazing</label><select id="mat-glass"></select></div>
+              </div>
+            </details>
+            </div>
+          </div>
+
+          <div id="sidebar-interior-panel" class="sidebar-mode-panel" hidden>
+            <div class="studio-card-head">
+              <h2>Interior Studio</h2>
+              <button type="button" id="btn-back-to-exterior" class="btn btn-soft btn-sm">← Exterior</button>
+            </div>
+
+            <div class="studio-card-body studio-card-scroll interior-compact-body">
+              <select id="spec-interior-theme" aria-label="Interior Style or Theme">
+                <option value="terracotta_cane">Earthy Terracotta &amp; Cane</option>
+                <option value="kota_lime">Minimalist Kota &amp; Lime</option>
+                <option value="chettinad_athangudi">Chettinad Athangudi Heritage</option>
+                <option value="bamboo_terrazzo">Modern Bamboo &amp; Terrazzo</option>
+              </select>
+
+              <div id="interior-priority-group" class="interior-prio-row" role="group" aria-label="Interior priority">
+                <button type="button" class="interior-prio-btn" data-iprio="budget">Budget</button>
+                <button type="button" class="interior-prio-btn is-active" data-iprio="balanced">Balanced</button>
+                <button type="button" class="interior-prio-btn" data-iprio="max_green">Max Eco</button>
+              </div>
+
+              <div class="interior-stat-strip" aria-label="Interior summary stats">
+                <div class="interior-stat-cell">
+                  <strong id="int-stat-cost" class="tabular">₹5.82L</strong>
+                  <span class="stat-label">Cost</span>
+                </div>
+                <div class="interior-stat-cell">
+                  <strong id="int-stat-saved" class="tabular">₹2,395</strong>
+                  <span class="stat-label">Saved / mo</span>
+                </div>
+                <div class="interior-stat-cell">
+                  <strong id="int-stat-eco" class="tabular">96%</strong>
+                  <span class="stat-label">Eco Score</span>
+                </div>
+              </div>
+
+              <div id="int-healthy-pill" class="healthy-home-pill" aria-label="Healthy Home Summary">✓ Chemical-Free Air · Cool Stone Floors · 32,000 L Water Saved/yr</div>
+
+              <div id="interior-room-btns" class="room-focus-grid" role="group" aria-label="Focus interior room">
+                <button type="button" class="room-focus-btn" data-room="living">Living</button>
+                <button type="button" class="room-focus-btn" data-room="kitchen">Kitchen</button>
+                <button type="button" class="room-focus-btn" data-room="bedroom">Bedroom</button>
+                <button type="button" class="room-focus-btn" data-room="bathroom">Bath</button>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- VIEW 2: SUSTAINABILITY ANALYTICS -->
+      <section id="view-sustainability" hidden aria-label="Sustainability Analytics"></section>
+
+      <!-- VIEW 3: COST & BOQ + PARETO OPTIMISATION -->
+      <section id="view-cost" hidden aria-label="Cost and Indian BOQ"></section>
+    </main>
+  </div>
+
+  <script src="/assets/jspdf.umd.min.js"></script>
+  <script src="/assets/jspdf.plugin.autotable.min.js"></script>
+  <script src="/js/main.js"></script>
+  <script type="module" src="/js/realisticHouse3D.js?v=20261206m"></script>
+  <script src="/js/calculations.js?v=20261206m"></script>
+  <script src="/js/presentation_board.js?v=20261206m"></script>
+  <script src="/js/pdf_exporter.js?v=20261206m"></script>
+  <script src="/js/studio.js?v=20261206m"></script>
+</body>
+</html>

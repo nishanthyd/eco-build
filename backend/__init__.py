@@ -1,0 +1,1 @@
+"""ECOBUILD AI backend."""

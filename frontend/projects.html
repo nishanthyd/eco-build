@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Projects | ECOBUILD AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/studio.css">
+  <link rel="stylesheet" href="/css/projects.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="botanical-sidebar" aria-label="Workspace navigation">
+      <a href="/index.html" class="sidebar-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">ECOBUILD AI</span>
+        </span>
+      </a>
+
+      <nav class="sidebar-nav">
+        <a href="/index.html" class="sidebar-nav-btn">Home</a>
+        <a href="/studio.html" class="sidebar-nav-btn">Design Studio</a>
+        <a href="/studio.html#sustainability" class="sidebar-nav-btn">Sustainability</a>
+        <a href="/studio.html#cost" class="sidebar-nav-btn">Cost &amp; BOQ</a>
+        <a href="/projects.html" class="sidebar-nav-btn is-active" aria-current="page">Saved Projects</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" id="sidebar-api-keys-btn" class="btn btn-dark-ghost btn-sm" style="inline-size:100%;">API Keys</button>
+        <a href="/studio.html" class="btn btn-sage btn-sm" style="inline-size:100%;">+ New Building</a>
+        <div class="sidebar-motto">Building a Sustainable Tomorrow</div>
+      </div>
+    </aside>
+
+    <main class="workspace-area">
+      <div class="workspace-topbar">
+        <div style="display:flex; align-items:center; gap:0.8rem;">
+          <button type="button" id="btn-toggle-sidebar" class="hamburger-btn" aria-label="Toggle navigation sidebar" aria-expanded="true" title="Toggle sidebar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <div class="workspace-heading-group">
+            <h1>Saved Projects</h1>
+            <p id="projects-count-label">Loading saved designs from SQLite…</p>
+          </div>
+        </div>
+        <div class="workspace-topbar-actions">
+          <div id="ai-status-pill" class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="status-text">Checking engine…</span>
+          </div>
+          <a href="/studio.html" class="btn btn-primary btn-sm">+ Create New Building</a>
+        </div>
+      </div>
+
+      <div class="projects-toolbar">
+        <search class="projects-search">
+          <label for="project-search-input" class="sr-only">Filter projects</label>
+          <input type="search" id="project-search-input" placeholder="Search saved projects by name or brief…">
+        </search>
+      </div>
+
+      <section id="projects-grid" class="project-grid" aria-label="Saved projects list">
+        <div class="empty-state" style="grid-column: 1 / -1;">
+          <h3>Loading projects…</h3>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="rename-dialog" class="app-dialog" closedby="any">
+    <form method="dialog">
+      <div class="dialog-head">
+        <h2>Rename Project</h2>
+        <button type="submit" value="cancel" class="btn btn-secondary btn-sm">Close</button>
+      </div>
+      <div class="field">
+        <label for="rename-input">Project Name</label>
+        <input type="text" id="rename-input" maxlength="120" required>
+      </div>
+      <div class="dialog-actions">
+        <button type="submit" value="cancel" class="btn btn-secondary">Cancel</button>
+        <button type="button" id="rename-confirm-btn" class="btn btn-primary">Save Name</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="delete-dialog" class="app-dialog" closedby="any">
+    <form method="dialog">
+      <div class="dialog-head">
+        <h2>Delete Project</h2>
+        <button type="submit" value="cancel" class="btn btn-secondary btn-sm">Close</button>
+      </div>
+      <p style="margin:0; font-size:0.9rem; color:var(--text-secondary);">
+        Delete <strong id="delete-project-name"></strong> permanently from local SQLite storage?
+      </p>
+      <div class="dialog-actions">
+        <button type="submit" value="cancel" class="btn btn-secondary">Cancel</button>
+        <button type="button" id="delete-confirm-btn" class="btn btn-danger">Delete</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="inspect-dialog" class="app-dialog is-wide" closedby="any">
+    <form method="dialog">
+      <div class="dialog-head">
+        <h2 id="inspect-title">Saved Analysis</h2>
+        <button type="submit" value="cancel" class="btn btn-secondary btn-sm">Close</button>
+      </div>
+      <div id="inspect-body"></div>
+      <div class="dialog-actions">
+        <button type="submit" value="cancel" class="btn btn-secondary">Close</button>
+        <a id="inspect-open-link" href="/studio.html" class="btn btn-primary">Open in Studio</a>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/projects.js"></script>
+</body>
+</html>
